@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenotazioni Camere - Pro Loco Molino del Pallone</title>
+    
+    <link rel="stylesheet" href="CSS/Camere_proloco.css">
+
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏡 Pro Loco Molino del Pallone</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#camere">Camere</a></li>
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#prenota">Prenota</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="booking-hero">
+            <h1>🌿 Prenota il Tuo Soggiorno</h1>
+            <p>Camere accoglienti nel cuore dell'Appennino • Gestite dalla Pro Loco di Molino del Pallone</p>
+        </div>
+
+        <div class="booking-container">
+            <!-- Sezione Camere -->
+            <div class="rooms-section" id="camere">
+                
+                <div class="room-card">
+                    <div class="room-header">
+                        🛏️
+                        <div class="room-badge">Disponibile</div>
+                        <div class="room-badge badge-status" data-camera="camera1">Disponibile</div>
+                    </div>
+                    <div class="room-content">
+                        <h2 class="room-title">Camera 1</h2>
+                        <p class="room-description">Camera accogliente e spaziosa, ideale per il tuo soggiorno in tranquillità.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto matrimoniale</span></div>
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto singolo</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚿</span><span>Bagno con doccia</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚪</span><span>Armadio</span></div>
+                        </div>
+                        <div class="room-footer">
+                            <div>
+                                <div class="room-price">€60</div>
+                                <div class="room-price-label">per notte</div>
+                            </div>
+                            <button class="select-room-btn" onclick="selectRoom('camera1', 60, event)">Seleziona</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-header">
+                        🛏️
+                        <div class="room-badge">Disponibile</div>
+                        <div class="room-badge badge-status" data-camera="camera2">Disponibile</div>
+                    </div>
+                    <div class="room-content">
+                        <h2 class="room-title">Camera 2</h2>
+                        <p class="room-description">Camera accogliente e spaziosa, ideale per il tuo soggiorno in tranquillità.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto matrimoniale</span></div>
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto singolo</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚿</span><span>Bagno con doccia</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚪</span><span>Armadio</span></div>
+                        </div>
+                        <div class="room-footer">
+                            <div>
+                                <div class="room-price">€60</div>
+                                <div class="room-price-label">per notte</div>
+                            </div>
+                            <button class="select-room-btn" onclick="selectRoom('camera2', 60, event)">Seleziona</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-header">
+                        🛏️
+                        <div class="room-badge badge-status" data-camera="camera3">Disponibile</div>
+                    </div>
+                    <div class="room-content">
+                        <h2 class="room-title">Camera 3</h2>
+                        <p class="room-description">Camera accogliente e spaziosa, ideale per il tuo soggiorno in tranquillità.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto matrimoniale</span></div>
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto singolo</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚿</span><span>Bagno con doccia</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚪</span><span>Armadio</span></div>
+                        </div>
+                        <div class="room-footer">
+                            <div>
+                                <div class="room-price">€60</div>
+                                <div class="room-price-label">per notte</div>
+                            </div>
+                            <button class="select-room-btn" onclick="selectRoom('camera3', 60, event)">Seleziona</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-header">
+                        🛏️
+                        <div class="room-badge">Disponibile</div>
+                        <div class="room-badge badge-status" data-camera="camera4">Disponibile</div>
+                    </div>
+                    <div class="room-content">
+                        <h2 class="room-title">Camera 4</h2>
+                        <p class="room-description">Camera accogliente e spaziosa, ideale per il tuo soggiorno in tranquillità.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto matrimoniale</span></div>
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto singolo</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚿</span><span>Bagno con doccia</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚪</span><span>Armadio</span></div>
+                        </div>
+                        <div class="room-footer">
+                            <div>
+                                <div class="room-price">€60</div>
+                                <div class="room-price-label">per notte</div>
+                            </div>
+                            <button class="select-room-btn" onclick="selectRoom('camera4', 60, event)">Seleziona</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-header">
+                        🛏️
+                        <div class="room-badge badge-status" data-camera="camera5">Disponibile</div>
+                    </div>
+                    <div class="room-content">
+                        <h2 class="room-title">Camera 5</h2>
+                        <p class="room-description">Camera accogliente e spaziosa, ideale per il tuo soggiorno in tranquillità.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto matrimoniale</span></div>
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto singolo</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚿</span><span>Bagno con doccia</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚪</span><span>Armadio</span></div>
+                        </div>
+                        <div class="room-footer">
+                            <div>
+                                <div class="room-price">€60</div>
+                                <div class="room-price-label">per notte</div>
+                            </div>
+                            <button class="select-room-btn" onclick="selectRoom('camera5', 60, event)">Seleziona</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-card">
+                    <div class="room-header">
+                        🛏️
+                        <div class="room-badge badge-status" data-camera="camera6">Disponibile</div>
+                    </div>
+                    <div class="room-content">
+                        <h2 class="room-title">Camera 6</h2>
+                        <p class="room-description">Camera accogliente e spaziosa, ideale per il tuo soggiorno in tranquillità.</p>
+                        <div class="room-features">
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto matrimoniale</span></div>
+                            <div class="feature-item"><span class="feature-icon">🛏️</span><span>Letto singolo</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚿</span><span>Bagno con doccia</span></div>
+                            <div class="feature-item"><span class="feature-icon">🚪</span><span>Armadio</span></div>
+                        </div>
+                        <div class="room-footer">
+                            <div>
+                                <div class="room-price">€60</div>
+                                <div class="room-price-label">per notte</div>
+                            </div>
+                            <button class="select-room-btn" onclick="selectRoom('camera6', 60, event)">Seleziona</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Form Prenotazione -->
+            <div class="booking-form-sidebar" id="prenota">
+                <h3 class="form-title">📋 Completa la Prenotazione</h3>
+                
+                <div id="success-message" class="alert success" style="display: none;">
+                    ✅ Richiesta inviata con successo! Ti contatteremo presto.
+                </div>
+
+                <form id="bookingForm"  method="POST">
+                    <input type="hidden" id="room" name="room" value="">
+                    <input type="hidden" id="total" name="total" value="">
+                    
+                    <div class="form-group">
+                        <label for="name">Nome e Cognome *</label>
+                        <input type="text" id="name" name="name" required placeholder="Mario Rossi">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="mario.rossi@email.it">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefono *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+39 333 1234567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkin">Check-in *</label>
+                        <input type="date" id="checkin" name="checkin" required onchange="calculateTotal()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkout">Check-out *</label>
+                        <input type="date" id="checkout" name="checkout" required onchange="calculateTotal()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guests">Numero Ospiti</label>
+                        <input type="number" id="guests" name="guests" min="1" max="4" value="1" onchange="calculateTotal()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Note aggiuntive</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Richieste speciali, orario arrivo previsto..."></textarea>
+                    </div>
+
+                    <div class="booking-summary">
+                        <div class="summary-title">Riepilogo Prenotazione</div>
+                        <div class="summary-item">
+                            <span>Camera selezionata:</span>
+                            <span id="selectedRoom">Nessuna</span>
+                        </div>
+                        <div class="summary-item">
+                       <span>Ospiti:</span>
+                       <span id="summary-guests">1</span> </div>
+                        <div class="summary-item">
+                            <span>Notti:</span>
+                            <span id="nights">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Prezzo per notte:</span>
+                            <span id="pricePerNight">€0</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Totale:</span>
+                            <span id="totalPrice">€0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-booking">Invia Richiesta di Prenotazione</button>
+                    
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 1rem; text-align: center;">
+                        Ti contatteremo entro 24h per confermare la prenotazione
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Servizi Inclusi -->
+        <div class="included-services" id="servizi">
+            <h3>✨ Servizi Inclusi nel Soggiorno</h3>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">☕</div>
+                    <div class="service-name">Colazione</div>
+                    <p style="font-size: 0.9rem; color: #666;">Prodotti locali e fatti in casa</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🅿️</div>
+                    <div class="service-name">Parcheggio</div>
+                    <p style="font-size: 0.9rem; color: #666;">Gratuito e custodito</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📶</div>
+                    <div class="service-name">WiFi</div>
+                    <p style="font-size: 0.9rem; color: #666;">Connessione veloce in tutta la struttura</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🗺️</div>
+                    <div class="service-name">Info Turistiche</div>
+                    <p style="font-size: 0.9rem; color: #666;">Mappe sentieri e consigli locali</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧺</div>
+                    <div class="service-name">Picnic</div>
+                    <p style="font-size: 0.9rem; color: #666;">Su richiesta per le escursioni</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🐾</div>
+                    <div class="service-name">Pet Friendly</div>
+                    <p style="font-size: 0.9rem; color: #666;">Animali benvenuti (su richiesta)</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Pro Loco Molino del Pallone. Tutti i diritti riservati. 🏡</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            <a href="index.html" style="color: #a8d8a8; text-decoration: none;">Torna alla Home</a> | 
+            <a href="tel:+390574123456" style="color: #a8d8a8; text-decoration: none;">📞 +39 0574 123456</a>
+        </p>
+    </footer>
+
+    <script src="JS/Camere_proloco.js"></script>
+</body>
+</html>

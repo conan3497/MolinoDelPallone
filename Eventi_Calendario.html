@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventi e Calendario - Molino del Pallone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2d4a3e;
+            background-color: #f8fbf9;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a2b, #2d5a3d);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #a8d8a8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #a8d8a8;
+        }
+
+        main {
+            margin-top: 70px;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero */
+        .events-hero {
+            background: linear-gradient(135deg, #4a7c59, #6b9b7a);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .events-hero::before {
+            content: '🎉';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            right: -50px;
+            top: -50px;
+        }
+
+        .events-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .events-hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        /* Filtri */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #4a7c59;
+            background: white;
+            color: #4a7c59;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #4a7c59;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Sezione Eventi in Evidenza */
+        .featured-events {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #1e3a2b;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #4a7c59;
+            margin: 0.8rem auto;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .event-card-featured {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card-featured:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .event-image {
+            height: 200px;
+            background: linear-gradient(45deg, #4a7c59, #6b9b7a, #8bc49c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.95);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .badge-featured {
+            color: #ff6b6b;
+        }
+
+        .badge-free {
+            color: #4a7c59;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-date {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4a7c59;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            color: #1e3a2b;
+            margin-bottom: 0.8rem;
+        }
+
+        .event-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .event-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .event-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 2px solid #f0f7f0;
+        }
+
+        .event-category {
+            background: #f0f7f0;
+            color: #4a7c59;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .event-btn {
+            background: #4a7c59;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+        }
+
+        .event-btn:hover {
+            background: #3a6249;
+            transform: translateY(-2px);
+        }
+
+        /* Lista Eventi */
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .event-card-list {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .event-card-list:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            transform: translateX(5px);
+        }
+
+        .event-date-box {
+            background: linear-gradient(135deg, #4a7c59, #6b9b7a);
+            color: white;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .date-day {
+            font-size: 2.5rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .date-month {
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+        }
+
+        .event-info {
+            flex: 1;
+        }
+
+        .event-info h3 {
+            color: #1e3a2b;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-info p {
+            color: #666;
+            margin-bottom: 0.8rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Calendario Mensile */
+        .calendar-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-title {
+            font-size: 1.8rem;
+            color: #1e3a2b;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-nav button {
+            background: #4a7c59;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+        }
+
+        .calendar-nav button:hover {
+            background: #3a6249;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 1rem 0;
+            color: #4a7c59;
+            border-bottom: 2px solid #f0f7f0;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 2px solid #f0f7f0;
+            border-radius: 8px;
+            padding: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-day:hover {
+            background: #f8fbf9;
+            border-color: #4a7c59;
+        }
+
+        .calendar-day.has-event {
+            background: #e8f4e8;
+            border-color: #4a7c59;
+            font-weight: bold;
+        }
+
+        .calendar-day.has-event::after {
+            content: '•';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #4a7c59;
+            font-size: 1.5rem;
+        }
+
+        .calendar-day.today {
+            background: #4a7c59;
+            color: white;
+            font-weight: bold;
+        }
+
+        .calendar-day.other-month {
+            color: #ccc;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, #1e3a2b, #2d5a3d);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .newsletter h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 1rem 2rem;
+            background: #4a7c59;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .newsletter-form button:hover {
+            background: #3a6249;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3a2b;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .events-hero h1 {
+                font-size: 2rem;
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card-list {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .event-date-box {
+                margin: 0 auto;
+            }
+
+            .event-meta {
+                justify-content: center;
+            }
+
+            .calendar-grid {
+                gap: 0.2rem;
+            }
+
+            .calendar-day {
+                font-size: 0.9rem;
+                padding: 0.3rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Animazioni */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .event-card-featured,
+        .event-card-list {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🌿 Molino Del Pallone</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#eventi">Eventi</a></li>
+                <li><a href="#calendario">Calendario</a></li>
+                <li><a href="#newsletter">Newsletter</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="events-hero">
+            <h1>📅 Eventi a Molino del Pallone</h1>
+            <p>Scopri le feste, le sagre e le manifestazioni del nostro borgo montano</p>
+        </div>
+
+        <!-- Filtri -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterEvents('tutti')">Tutti gli Eventi</button>
+            <button class="filter-btn" onclick="filterEvents('festa')">Feste</button>
+            <button class="filter-btn" onclick="filterEvents('sagra')">Sagre</button>
+            <button class="filter-btn" onclick="filterEvents('escursione')">Escursioni</button>
+            <button class="filter-btn" onclick="filterEvents('cultura')">Cultura</button>
+        </div>
+
+        <!-- Eventi in Evidenza -->
+        <section class="featured-events" id="eventi">
+            <h2 class="section-title">⭐ Eventi in Evidenza</h2>
+            
+            <div class="featured-grid">
+                <!-- Evento 1 -->
+                <div class="event-card-featured" data-category="festa">
+                    <div class="event-image">
+                        🎊
+                        <div class="event-badge badge-featured">In Evidenza</div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-date">📅 15 Ottobre 2025</div>
+                        <h3 class="event-title">Festa d'Autunno</h3>
+                        <p class="event-description">
+                            La tradizionale festa d'autunno con stand gastronomici, musica dal vivo e la benedizione delle castagne.
+                        </p>
+                        <div class="event-details">
+                            <div class="event-detail-item">
+                                <span>🕐</span>
+                                <span>Ore 15:00 - 23:00</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <span>📍</span>
+                                <span>Piazza del Paese</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <span>💰</span>
+                                <span>Ingresso Gratuito</span>
+                            </div>
+                        </div>
+                        <div class="event-footer">
+                            <span class="event-category">Festa</span>
+                            <button class="event-btn" onclick="alert('Maggiori info in arrivo!')">Scopri di Più</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evento 2 -->
+                <div class="event-card-featured" data-category="sagra">
+                    <div class="event-image">
+                        🌰
+                        <div class="event-badge badge-free">Gratuito</div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-date">📅 20-22 Ottobre 2025</div>
+                        <h3 class="event-title">Sagra della Castagna</h3>
+                        <p class="event-description">
+                            Tre giorni dedicati al prodotto principe dell'Appennino: caldarroste, castagnaccio e tante specialità.
+                        </p>
+                        <div class="event-details">
+                            <div class="event-detail-item">
+                                <span>🕐</span>
+                                <span>Ven-Dom 12:00 - 22:00</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <span>📍</span>
+                                <span>Centro Storico</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <span>🎵</span>
+                                <span>Con musica dal vivo</span>
+                            </div>
+                        </div>
+                        <div class="event-footer">
+                            <span class="event-category">Sagra</span>
+                            <button class="event-btn" onclick="alert('Maggiori info in arrivo!')">Scopri di Più</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evento 3 -->
+                <div class="event-card-featured" data-category="escursione">
+                    <div class="event-image">
+                        🥾
+                        <div class="event-badge badge-free">Gratuito</div>
+                    </div>
+                    <div class="event-content">
+                        <div class="event-date">📅 3 Novembre 2025</div>
+                        <h3 class="event-title">Camminata sul Monte Vigese</h3>
+                        <p class="event-description">
+                            Escursione guidata alla scoperta dei panorami autunnali del Monte Vigese con pranzo al sacco.
+                        </p>
+                        <div class="event-details">
+                            <div class="event-detail-item">
+                                <span>🕐</span>
+                                <span>Partenza ore 9:00</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <span>📍</span>
+                                <span>Ritrovo Piazza Chiesa</span>
+                            </div>
+                            <div class="event-detail-item">
+                                <span>👥</span>
+                                <span>Max 30 partecipanti</span>
+                            </div>
+                        </div>
+                        <div class="event-footer">
+                            <span class="event-category">Escursione</span>
+                            <button class="event-btn" onclick="alert('Prenotazione richiesta!')">Prenota</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista Eventi Completa -->
+        <section>
+            <h2 class="section-title">📋 Tutti gli Eventi</h2>
+            
+            <div class="events-list">
+                <div class="event-card-list" data-category="cultura">
+                    <div class="event-date-box">
+                        <div class="date-day">8</div>
+                        <div class="date-month">DIC</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Mercatino di Natale</h3>
+                        <p>Artigianato locale, prodotti tipici e atmosfera natalizia nel cuore del borgo</p>
+                        <div class="event-meta">
+                            <span class="meta-item">🕐 10:00 - 19:00</span>
+                            <span class="meta-item">📍 Vie del Centro</span>
+                            <span class="meta-item">🎫 Ingresso Libero</span>
+                        </div>
+                    </div>
+                    <button class="event-btn">Info</button>
+                </div>
+
+                <div class="event-card-list" data-category="festa">
+                    <div class="event-date-box">
+                        <div class="date-day">25</div>
+                        <div class="date-month">DIC</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Pranzo di Natale Comunitario</h3>
+                        <p>Tradizionale pranzo natalizio organizzato dalla Pro Loco per tutta la comunità</p>
+                        <div class="event-meta">
+                            <span class="meta-item">🕐 12:30</span>
+                            <span class="meta-item">📍 Sala Polivalente</span>
+                            <span class="meta-item">💰 €15 a persona</span>
+                        </div>
+                    </div>
+                    <button class="event-btn">Prenota</button>
+                </div>
+
+                <div class="event-card-list" data-category="festa">
+                    <div class="event-date-box">
+                        <div class="date-day">31</div>
+                        <div class="date-month">DIC</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Capodanno in Piazza</h3>
+                        <p>Festeggia l'anno nuovo con musica, brindisi e fuochi d'artificio</p>
+                        <div class="event-meta">
+                            <span class="meta-item">🕐 22:00 - 02:00</span>
+                            <span class="meta-item">📍 Piazza del Paese</span>
+                            <span class="meta-item">🎫 Gratuito</span>
+                        </div>
+                    </div>
+                    <button class="event-btn">Info</button>
+                </div>
+
+                <div class="event-card-list" data-category="escursione">
+                    <div class="event-date-box">
+                        <div class="date-day">6</div>
+                        <div class="date-month">GEN</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Ciaspolata della Befana</h3>
+                        <p>Escursione sulla neve con le ciaspole e arrivo della Befana per i bambini</p>
+                        <div class="event-meta">
+                            <span class="meta-item">🕐 10:00 - 16:00</span>
+                            <span class="meta-item">📍 Partenza da Molino</span>
+                            <span class="meta-item">💰 €10 (ciaspole incluse)</span>
+                        </div>
+                    </div>
+                    <button class="event-btn">Prenota</button>
+                </div>
+
+                <div class="event-card-list" data-category="cultura">
+                    <div class="event-date-box">
+                        <div class="date-day">14</div>
+                        <div class="date-month">FEB</div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Serata di San Valentino</h3>
+                        <p>Cena romantica con menù degustazione e musica dal vivo</p>
+                        <div class="event-meta">
+                            <span class="meta-item">🕐 20:00</span>
+                            <span class="meta-item">📍 Ristorante La Rupe</span>
+                            <span class="meta-item">💰 €35 a persona</span>
+                        </div>
+                    </div>
+                    <button class="event-btn">Prenota</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendario Mensile -->
+        <section class="calendar-section" id="calendario">
+            <div class="calendar-header">
+                <h2 class="calendar-title">📆 Ottobre 2025</h2>
+                <div class="calendar-nav">
+                    <button onclick="changeMonth(-1)">← Precedente</button>
+                    <button onclick="changeMonth(1)">Successivo →</button>
+                </div>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="calendar-day-header">Lun</div>
+                <div class="calendar-day-header">Mar</div>
+                <div class="calendar-day-header">Mer</div>
+                <div class="calendar-day-header">Gio</div>
+                <div class="calendar-day-header">Ven</div>
+                <div class="calendar-day-header">Sab</div>
+                <div class="calendar-day-header">Dom</div>
+
+                <!-- Giorni Settembre -->
+                <div class="calendar-day other-month">29</div>
+                <div class="calendar-day other-month">30</div>
+
+                <!-- Ottobre -->
+                <div class="calendar-day">1</div>
+                <div class="calendar-day">2</div>
+                <div class="calendar-day">3</div>
+                <div class="calendar-day">4</div>
+                <div class="calendar-day">5</div>
+                <div class="calendar-day">6</div>
+                <div class="calendar-day">7</div>
+                <div class="calendar-day">8</div>
+                <div class="calendar-day today">9</div>
+                <div class="calendar-day">10</div>
+                <div class="calendar-day">11</div>
+                <div class="calendar-day">12</div>
+                <div class="calendar-day">13</div>
+                <div class="calendar-day">14</div>
+                <div class="calendar-day has-event" title="Festa d'Autunno">15</div>
+                <div class="calendar-day">16</div>
+                <div class="calendar-day">17</div>
+                <div class="calendar-day">18</div>
+                <div class="calendar-day">19</div>
+                <div class="calendar-day has-event" title="Sagra della Castagna - Giorno 1">20</div>
+                <div class="calendar-day has-event" title="Sagra della Castagna - Giorno 2">21</div>
+                <div class="calendar-day has-event" title="Sagra della Castagna - Giorno 3">22</div>
+                <div class="calendar-day">23</div>
+                <div class="calendar-day">24</div>
+                <div class="calendar-day">25</div>
+                <div class="calendar-day">26</div>
+                <div class="calendar-day">27</div>
+                <div class="calendar-day">28</div>
+                <div class="calendar-day">29</div>
+                <div class="calendar-day">30</div>
+                <div class="calendar-day">31</div>
+
+                <!-- Giorni Novembre -->
+                <div class="calendar-day other-month">1</div>
+                <div class="calendar-day other-month">2</div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter" id="newsletter">
+            <h3>📬 Resta Aggiornato!</h3>
+            <p>Iscriviti alla newsletter per ricevere il calendario eventi mensile direttamente nella tua email</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="La tua email" required>
+                <button type="submit">Iscriviti</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Molino del Pallone. Tutti i diritti riservati. 🌍</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            <a href="index.html" style="color: #a8d8a8; text-decoration: none;">Torna alla Home</a>
+        </p>
+    </footer>
+
+    <script>
+        // Filtro eventi
+        function filterEvents(category) {
+            // Aggiorna bottoni attivi
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filtra eventi
+            const featuredEvents = document.querySelectorAll('.event-card-featured');
+            const listEvents = document.querySelectorAll('.event-card-list');
+
+            [...featuredEvents, ...listEvents].forEach(card => {
+                if (category === 'tutti' || card.dataset.category === category) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Cambio mese calendario
+        function changeMonth(direction) {
+            alert('Funzionalità calendario dinamico in sviluppo!');
+        }
+
+        // Newsletter
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input').value;
+            alert(`Grazie! Ti abbiamo iscritto alla newsletter all'indirizzo: ${email}`);
+            event.target.reset();
+        }
+
+        // Animazione scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.event-card-featured, .event-card-list').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

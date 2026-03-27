@@ -1,0 +1,48 @@
+body {
+    background: linear-gradient(135deg, #1e3a2b 0%, #2d5a42 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+}
+
+.login-box h2 { color: #1e3a2b; margin-bottom: 10px; }
+.login-box p { color: #666; font-size: 0.9em; margin-bottom: 25px; }
+
+input[type="password"] {
+    width: 90%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="password"]:focus { border-color: #2d5a42; }
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1e3a2b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover { background: #2d5a42; }

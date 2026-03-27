@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molino del Pallone - Alto Reno Terme</title>
+    <link rel="stylesheet" href="CSS/index.css">
+    
+  
+
+
+    
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">🌿 Molino del Pallone</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#scopri">Scopri</a></li>
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#contact">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Benvenuti a Molino del Pallone</h1>
+            <p>Un'oasi di tranquillità nell'Appennino Tosco-Emiliano. Natura, storia e relax sulle rive del fiume Reno.</p>
+        </section>
+
+        <section id="scopri" class="about reveal">
+            <h2>Scopri il Nostro Borgo</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <h3>🌲 Natura Incontaminata</h3>
+                    <p>Sentieri immersi nel verde, perfetti per trekking e passeggiate rilassanti lontano dallo stress cittadino.</p>
+                </div>
+                <div class="card">
+                    <h3>💧 Il Fiume Reno</h3>
+                    <p>La nostra famosa "Spiaggetta" offre un luogo perfetto per rinfrescarsi durante le calde giornate estive.</p>
+                </div>
+                <div class="card">
+                    <h3>🚂 La Ferrovia Porrettana</h3>
+                    <p>Un viaggio nella storia attraverso una delle linee ferroviarie più antiche e suggestive d'Italia.</p>
+                </div>
+            </div>
+        </section>
+
+           <!-- Quick Links Section -->
+        <section id="servizi" class="quick-links **reveal**">
+            <h2>Esplora Molino del Pallone</h2>
+            <div class="links-grid">
+                <a href="scopri-di-piu.html" class="link-card">
+                    <div class="link-icon">🏔️</div>
+                    <h3>Scopri il Territorio</h3>
+                    <p>Storia, paesaggi e patrimonio naturale del nostro borgo</p>
+                </a>
+
+                <a href="Camere_proloco.html" class="link-card">
+                    <div class="link-icon">🏡</div>
+                    <h3>Prenota Camera</h3>
+                    <p>Camere accoglienti gestite dalla Pro Loco</p>
+                </a>
+
+                <a href="Treni.html" class="link-card">
+                    <div class="link-icon">🚂</div>
+                    <h3>Stazione Treni</h3>
+                    <p>Orari e informazioni sui collegamenti ferroviari</p>
+                </a>
+
+                <a href="eventi-calendario.html" class="link-card">
+                    <div class="link-icon">📅</div>
+                    <h3>Eventi e Calendario</h3>
+                    <p>Feste, sagre e manifestazioni del borgo</p>
+                </a>
+
+                <a href="Meteo.html" class="link-card">
+                    <div class="link-icon">🌤️</div>
+                    <h3>Meteo</h3>
+                    <p>Condizioni meteo in tempo reale</p>
+                </a>
+
+                <a href="#contact" class="link-card">
+                    <div class="link-icon">📞</div>
+                    <h3>Contattaci</h3>
+                    <p>Informazioni e assistenza turistica</p>
+                </a>
+            </div>
+        </section>
+
+
+
+
+
+
+        <section id="contact" class="contact reveal">
+            <h2>Contattaci</h2>
+            <div class="contact-form">
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+    
+                 <input type="hidden" name="access_key" value="cd75987e-4512-46dc-a10e-dc2827643312">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Oggetto</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Messaggio</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Invia Messaggio</button>
+                    
+                    <div id="form-message" class="form-message"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Molino del Pallone - Alto Reno Terme. Tutti i diritti riservati. 🌍</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            Pro Loco Molino del Pallone | 📧 proloco@molinodelpallone.it | ☎️ +39 0574 123456
+        </p>
+    </footer>
+
+    <script src="JS/index.js"></script>
+      
+    
+</body>
+</html>

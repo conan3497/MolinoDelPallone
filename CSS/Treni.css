@@ -1,0 +1,400 @@
+  /* ==========================================================================
+           CSS TEMPLATE NATURALISTICO - STAZIONE TRENI
+           ========================================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2d4a3e;
+            background-color: #f8fbf9;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #1e3a2b, #2d5a3d);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #a8d8a8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #a8d8a8;
+        }
+
+        main {
+            margin-top: 70px;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1e3a2b;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #4a7c59;
+            margin: 1rem auto;
+        }
+
+        footer {
+            background: #1e3a2b;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Hero Stazione */
+        .station-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(30, 58, 43, 0.5), rgba(45, 90, 61, 0.5)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect width="1200" height="600" fill="%23e8f4e8"/><rect x="0" y="450" width="1200" height="150" fill="%234a7c59"/><rect x="100" y="200" width="200" height="250" fill="%232d5a3d" rx="10"/><rect x="120" y="220" width="50" height="80" fill="%2387CEEB"/><rect x="230" y="220" width="50" height="80" fill="%2387CEEB"/><rect x="500" y="150" width="250" height="300" fill="%231e3a2b" rx="15"/><rect x="520" y="170" width="60" height="100" fill="%2387CEEB"/><rect x="660" y="170" width="60" height="100" fill="%2387CEEB"/><polygon points="625,100 500,150 750,150" fill="%233a6249"/><rect x="0" y="470" width="1200" height="20" fill="%23333"/><rect x="100" y="470" width="1000" height="5" fill="%23666"/></svg>') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .station-hero h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+        }
+
+        .station-hero p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: #f0f7f0;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0f0e0;
+        }
+
+        .breadcrumb-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .breadcrumb a {
+            color: #4a7c59;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #666;
+            margin: 0 0.5rem;
+        }
+
+        /* Sezione informazioni stazione */
+        .station-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: #1e3a2b;
+            margin-bottom: 1rem;
+        }
+
+        /* Tabella orari */
+        .schedule-section {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            /* metto auto per centrare */
+            margin: 3rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 1000px;
+        }
+
+        .schedule-tabs {
+            display: flex;
+            /*centra gli elementi orizzontalmente*/
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0f0e0;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: #4a7c59;
+            border-bottom-color: #4a7c59;
+            font-weight: bold;
+        }
+
+        .tab:hover {
+            color: #4a7c59;
+        }
+
+        .schedule-content {
+            display: none;
+        }
+
+        .schedule-content.active {
+            display: block;
+        }
+
+        .train-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .train-table th {
+            background: linear-gradient(135deg, #4a7c59, #6b9b7a);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .train-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0f0e0;
+        }
+
+        .train-table tr:hover {
+            background: #f8fbf9;
+        }
+
+        .train-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .regionale {
+            background: #e8f4e8;
+            color: #2d5a3d;
+        }
+
+        .regionale-veloce {
+            background: #d4e9f7;
+            color: #1e4a72;
+        }
+
+        .intercity {
+            background: #fff4e6;
+            color: #b86e00;
+        }
+
+        .platform {
+            font-weight: bold;
+            color: #4a7c59;
+            font-size: 1.1rem;
+        }
+
+        /* Servizi stazione */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .service-item {
+            background: linear-gradient(135deg, #f0f7f0, #e8f4e8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #4a7c59;
+        }
+
+        .service-item strong {
+            display: block;
+            color: #1e3a2b;
+            margin-top: 0.5rem;
+        }
+
+        /* Mappa e contatti */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-card h3 {
+            color: #1e3a2b;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(45deg, #e8f4e8, #d4e9f7);
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        /* Alert per ritardi */
+        .alert {
+            background: #fff4e6;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .alert-success {
+            background: #e8f4e8;
+            border-left-color: #4a7c59;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .station-hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .train-table {
+                font-size: 0.9rem;
+            }
+
+            .train-table th,
+            .train-table td {
+                padding: 0.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .schedule-section {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .station-hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .train-table th:nth-child(3),
+            .train-table td:nth-child(3) {
+                display: none;
+            }
+        }

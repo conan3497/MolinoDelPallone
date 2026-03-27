@@ -1,0 +1,325 @@
+      /* --- 1. RESET E STILI BASE --- */
+/* Rimuove i margini predefiniti del browser per avere un punto di partenza pulito */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Assicura che padding e bordi non aumentino la larghezza totale degli elementi */
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.6; /* Aumenta lo spazio tra le righe di testo per una migliore leggibilità */
+    color: #2d4a3e;
+    background-color: #f8fbf9;
+}
+
+/* --- 2. HEADER E NAVIGAZIONE --- */
+header {
+    background: linear-gradient(135deg, #1e3a2b, #2d5a3d); /* Sfondo sfumato verde */
+    color: white;
+    padding: 1rem 0;
+    position: fixed; /* Mantiene la barra in alto anche quando si scorre la pagina */
+    width: 100%;
+    top: 0;
+    z-index: 1000; /* Assicura che l'header stia sempre "sopra" agli altri elementi della pagina */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Piccola ombra sotto l'header */
+}
+
+nav {
+    display: flex; /* Dispone il logo e il menu in riga orizzontale */
+    justify-content: space-between; /* Spinge il logo a sinistra e il menu a destra */
+    align-items: center; /* Allinea gli elementi verticalmente al centro */
+    max-width: 1200px; /* Limita la larghezza massima per i monitor molto grandi */
+    margin: 0 auto; /* Centra la barra di navigazione nella pagina */
+    padding: 0 2rem;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none; /* Rimuove i pallini tipici degli elenchi */
+    display: flex;
+    gap: 2rem; /* Crea spazio tra i vari link del menu */
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none; /* Rimuove la sottolineatura dai link */
+    font-size: 1.1rem;
+    transition: color 0.3s; /* Crea un effetto morbido quando si cambia colore */
+}
+
+/* Effetto quando si passa sopra ai link col mouse */
+.nav-links a:hover {
+    color: #a8e6cf;
+}
+
+/* Menu Mobile Toggle (Il pulsante ad Hamburger) */
+.menu-toggle {
+    display: none; /* Nascosto di default sui computer */
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+/* MEDIA QUERY: Regole CSS che si attivano solo su schermi larghi massimo 768px (smartphone/tablet) */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; } /* Mostra il menu ad hamburger */
+    
+    .nav-links {
+        display: none; /* Nasconde il menu orizzontale */
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Posiziona il menu mobile subito sotto l'header */
+        left: 0;
+        width: 100%;
+        background: #1e3a2b;
+        padding: 1rem 0;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Questa classe viene aggiunta da JavaScript per mostrare il menu quando si clicca */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+    }
+}
+
+/* --- 3. SEZIONI DELLA PAGINA --- */
+.hero {
+    margin-top: 70px; /* Aggiunge spazio in alto per non far coprire il testo dall'header fisso */
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: #e8f5e9;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1e3a2b;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #4a7c59;
+}
+
+.about, .quick-links, .contact {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1e3a2b;
+    font-size: 2rem;
+}
+
+.cards-container {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap; /* Permette alle card di andare a capo se lo schermo è troppo piccolo */
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px; /* Arrotonda gli angoli delle card */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Effetto ombra per far "sollevare" la card dallo sfondo */
+    flex: 1; /* Permette alle card di allargarsi uniformemente */
+    min-width: 250px;
+    max-width: 350px;
+    text-align: center;
+    border-top: 4px solid #4a7c59; /* Linea decorativa verde in alto */
+}
+
+/* --- 4. FORM CONTATTI --- */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+}
+
+.submit-btn {
+    background-color: #2d5a3d;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    cursor: pointer; /* Fa apparire la "manina" quando si passa col mouse sul pulsante */
+    font-size: 1.1rem;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+    background-color: #1e3a2b; /* Scurisce il bottone al passaggio del mouse */
+}
+
+/* Stili per i messaggi di validazione del form */
+.form-message {
+    display: none; /* Nascosto finché JavaScript non lo fa apparire */
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.form-message.success {
+    display: block;
+    background-color: #e0f0e0;
+    color: #2d5a3d;
+    border: 1px solid #4a7c59;
+}
+
+.form-message.error {
+    display: block;
+    background-color: #fde8e8;
+    color: #c81e1e;
+    border: 1px solid #f8b4b4;
+}
+
+/* --- 5. ANIMAZIONE ALL'ENTRATA (REVEAL) --- */
+.reveal {
+    opacity: 0; /* Rende l'elemento inizialmente invisibile */
+    transform: translateY(50px); /* Sposta l'elemento 50 pixel verso il basso */
+    transition: all 0.8s ease-out; /* Regola la velocità e la fluidità dell'animazione */
+}
+
+/* Questa classe viene aggiunta da JavaScript quando l'elemento scorre nello schermo */
+.reveal.active {
+    opacity: 1; /* Rende l'elemento visibile */
+    transform: translateY(0); /* Riporta l'elemento nella sua posizione originale */
+}
+
+/* Footer */
+footer {
+    background-color: #1e3a2b;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+/* --- SEZIONE LINK RAPIDI (Quick Links) --- */
+.quick-links {
+    background: #f0f7f0;
+    padding: 4rem 2rem;
+}
+
+.links-grid {
+    display: grid; /* Utilizza il layout CSS Grid per organizzare i riquadri */
+    /* Crea colonne che si adattano automaticamente allo spazio (minimo 280px) */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.link-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Effetto di sollevamento quando il mouse è sopra la link-card */
+.link-card:hover {
+    transform: translateY(-5px); /* Sposta la card 5px in alto */
+}
+
+.link-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #4a7c59, #6b9b7a);
+    border-radius: 50%; /* Rende l'icona un cerchio perfetto */
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem; /* Ingrandisce le emoji usate come icone */
+}
+
+.link-card h3 {
+    color: #1e3a2b;
+    margin-bottom: 1rem;
+}
+
+.link-card p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Info Cards */
+.info-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.info-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.info-card h3 {
+    color: #1e3a2b;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* Distanzia l'icona dal testo nel titolo */
+}
+
+.info-card p {
+    color: #666;
+    line-height: 1.8;
+}

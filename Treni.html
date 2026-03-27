@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stazione di Molino del Pallone - Orari e Informazioni</title>
+    
+    <link rel="stylesheet" href="CSS/Treni.css">
+
+
+
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🌿 Orario Treni</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#orari">Orari</a></li>
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="breadcrumb-container">
+            <a href="index.html">Home</a>
+            <span>></span>
+            <span>Stazione di Molino del Pallone</span>
+        </div>
+    </div>
+
+    <main>
+        <section class="station-hero">
+            <div>
+                <h1>🚂 Stazione di Molino del Pallone</h1>
+                <p>Orari, servizi e informazioni per i tuoi viaggi</p>
+            </div>
+        </section>
+
+        <!-- Informazioni rapide--> 
+        <section>
+            <div class="station-info">
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <h3>Orario Apertura</h3>
+                    <p>Sempre aperta<br>Accesso Libero</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🎫</div>
+                    <h3>Biglietto</h3>
+                    <p>Biglietto Online<br>O a Bordo Treno</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🚉</div>
+                    <h3>Binari</h3>
+                    <p>1 binario attivo<br> per entrambi le direzioni</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">ℹ️</div>
+                    <h3>Tipo di Stazione</h3>
+                    <p>Fermata impresenziata<br>Senza personale a Terra</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Alert treni --> 
+        <section>
+            <div class="alert alert-success">
+                ✅ <strong>Servizio regolare:</strong> Tutti i treni in orario. Ultima verifica: oggi <span id="orario-verifica">--:--</span>
+            </div>
+        </section>
+
+        <!-- Orari treni -->
+       <section id="orari" class="schedule-section">
+            <h2>Orari Treni</h2>
+            
+            <div class="schedule-tabs">
+                <button class="tab active" onclick="showSchedule('porretta')">Da Porretta Terme</button>
+                <button class="tab" onclick="showSchedule('pistoia')">Da Pistoia</button>
+            </div>
+
+            <div id="porretta" class="schedule-content active">
+                <table class="train-table">
+                    <thead>
+                        <tr>
+                            <th>Partenza</th>
+                            <th>Arrivo a Molino</th>
+                            <th>Provenienza</th>
+                            <th>Tipo Treno</th>
+                            <th>Stato</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>06:55</td>
+                            <td><strong>07:03</strong></td>
+                            <td>Porretta Terme</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>07:15</td>
+                            <td><strong>07:23</strong></td>
+                            <td>Porretta Terme</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>09:26</td>
+                            <td><strong>09:35</strong></td>
+                            <td>Porretta Terme</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>13:22</td>
+                            <td><strong>13:30</strong></td>
+                            <td>Porretta Terme</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>15:24</td>
+                            <td><strong>15:32</strong></td>
+                            <td>Porretta Terme</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>18:24</td>
+                            <td><strong>18:32</strong></td>
+                            <td>Porretta Terme</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="pistoia" class="schedule-content">
+                <table class="train-table">
+                    <thead>
+                        <tr>
+                            <th>Partenza</th>
+                            <th>Arrivo a Molino</th>
+                            <th>Provenienza</th>
+                            <th>Tipo Treno</th>
+                            <th>Stato</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>06:00</td>
+                            <td><strong>06:39</strong></td>
+                            <td>Pistoia</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>08:23</td>
+                            <td><strong>09:02</strong></td>
+                            <td>Pistoia</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>12:20</td>
+                            <td><strong>13:01</strong></td>
+                            <td>Pistoia</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>14:20</td>
+                            <td><strong>15:00</strong></td>
+                            <td>Pistoia</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>17:21</td>
+                            <td><strong>18:03</strong></td>
+                            <td>Pistoia</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                        <tr>
+                            <td>19:26</td>
+                            <td><strong>20:05</strong></td>
+                            <td>Pistoia</td>
+                            <td><span class="train-type regionale">Regionale</span></td>
+                            <td style="color: green;">In orario</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Servizi -->
+        <section id="servizi">
+            <h2>Cosa troverai nella stazione</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div style="font-size: 2rem;">🪑</div>
+                    <strong>Sala d'attesa</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Coperta e con posti a sedere</p>
+                </div>
+                <div class="service-item">
+                    <div style="font-size: 2rem;">☕</div>
+                    <strong>Parcheggio Libero</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Piccolo spazio adiacente</p>
+                </div>
+                <div class="service-item">
+                    <div style="font-size: 2rem;">🅿️</div>
+                    <strong>Bacheca Informativa</strong>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem;">Tabelloni con orari cartacei</p>
+                </div>
+   
+            </div>
+        </section>
+
+        <!-- Contatti e Mappa -->
+        <section id="contatti">
+            <section id="contatti">
+            <h2>Come Raggiungerci</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;">
+                
+                <div style="flex: 1; min-width: 300px;">
+                    <div class="contact-card" style="margin-bottom: 1rem; padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <h3 style="margin-bottom: 0.5rem;">📍 Indirizzo</h3>
+                        <p>Via della Stazione<br>40046 Molino del Pallone<br>Alto Reno Terme (BO)</p>
+                    </div>
+                    
+                    <div class="contact-card" style="margin-bottom: 1rem; padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <h3 style="margin-bottom: 0.5rem;">🚆 In Treno</h3>
+                        <p>Situata sulla storica linea ferroviaria Porrettana. Facilmente raggiungibile con treni regionali diretti da Pistoia e Porretta Terme.</p>
+                    </div>
+
+                    <div class="contact-card" style="padding: 1.5rem; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <h3 style="margin-bottom: 0.5rem;">🚗 In Auto</h3>
+                        <p>Accessibile tramite la Strada Statale 64 (SS64 Porrettana). È presente un piccolo parcheggio libero proprio di fronte alla stazione.</p>
+                    </div>
+                </div>
+
+                <div style="flex: 1; min-width: 300px;">
+                    <iframe src="https://maps.google.com/maps?q=Stazione+di+Molino+del+Pallone&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); min-height: 350px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                
+            </div>
+            
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Stazione di Molino del Pallone - Trenitalia. Tutti i diritti riservati. 🚂</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            <a href="index.html" style="color: #a8d8a8; text-decoration: none;">Torna alla Home</a> | 
+            <a href="https://www.trenitalia.com" style="color: #a8d8a8; text-decoration: none;">Trenitalia.com</a>
+        </p>
+    </footer>
+
+    <script src="JS/Treni.js"></script>
+</body>
+</html>

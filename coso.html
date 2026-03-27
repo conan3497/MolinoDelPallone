@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventi - Molino del Pallone</title>
+    <style>
+        /* --- STILI BASE (Ereditati dalla tua pagina Meteo) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2d4a3e;
+            background: linear-gradient(135deg, #e8f4e8 0%, #f8fbf9 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a2b, #2d5a3d);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #a8d8a8;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #a8d8a8;
+        }
+
+        main {
+            margin-top: 100px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Eventi */
+        .events-hero {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .events-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pulsante Admin nascosto nel design */
+        .admin-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .admin-toggle:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        /* --- STILI PER GLI EVENTI --- */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-date-box {
+            background: #4a7c59;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .event-date-box .day {
+            font-size: 2rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .event-date-box .month {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: #e8f4e8;
+            color: #2d5a3d;
+        }
+
+        .event-title {
+            color: #1e3a2b;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- SEZIONE ADMIN (Nascosta di default) --- */
+        #admin-panel {
+            display: none; /* Nascosto all'inizio */
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            margin-bottom: 2rem;
+            border-left: 5px solid #d35400;
+        }
+
+        #admin-panel h2 {
+            color: #d35400;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #1e3a2b;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .btn-submit {
+            background: #d35400;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #a04000;
+        }
+
+        .btn-delete {
+            display: none; /* Nascosto se non siamo in modalità admin */
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        /* Classe per attivare la vista admin */
+        body.admin-mode #admin-panel {
+            display: block;
+        }
+
+        body.admin-mode .btn-delete {
+            display: block;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">🌿 Molino del Pallone</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Meteo.html">Meteo</a></li>
+                <li><a href="#">Webcam</a></li>
+                <li><a href="#">Eventi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="events-hero">
+            <h1>🎉 Eventi a Molino del Pallone</h1>
+            <p>Scopri cosa succede nel nostro meraviglioso borgo</p>
+            <button class="admin-toggle" onclick="toggleAdmin()">⚙️ Modalità Admin</button>
+        </div>
+
+        <div id="admin-panel">
+            <h2>Aggiungi un Nuovo Evento</h2>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle">Titolo Evento</label>
+                    <input type="text" id="eventTitle" required placeholder="Es. Sagra della Castagna">
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Data</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventCategory">Categoria</label>
+                    <select id="eventCategory">
+                        <option value="Sagra">🍔 Sagra</option>
+                        <option value="Musica">🎵 Musica</option>
+                        <option value="Natura">🌲 Natura</option>
+                        <option value="Sport">⚽ Sport</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="eventDesc">Descrizione</label>
+                    <textarea id="eventDesc" rows="3" required placeholder="Descrivi l'evento..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">➕ Salva Evento</button>
+            </form>
+        </div>
+
+        <div class="events-grid" id="eventsContainer">
+            </div>
+
+    </main>
+
+    <script>
+        // 1. Array iniziale di eventi di esempio (se la memoria è vuota)
+        const defaultEvents = [
+            {
+                id: 1,
+                title: "Festa di Primavera",
+                date: "2026-04-25",
+                category: "Natura",
+                desc: "Passeggiata nei boschi seguita da un rinfresco in piazza."
+            },
+            {
+                id: 2,
+                title: "Concerto in Piazza",
+                date: "2026-06-15",
+                category: "Musica",
+                desc: "Musica dal vivo con le band locali. Ingresso gratuito."
+            }
+        ];
+
+        // 2. Carichiamo gli eventi dalla memoria (localStorage) o usiamo quelli di default
+        let events = JSON.parse(localStorage.getItem('molinoEventi')) || defaultEvents;
+
+        // Funzione per formattare la data per l'estetica della Card
+        function formatDateForCard(dateString) {
+            const date = new Date(dateString);
+            const day = date.getDate();
+            const monthNames = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
+            const month = monthNames[date.getMonth()];
+            return { day, month };
+        }
+
+        // 3. Funzione per disegnare gli eventi sullo schermo
+        function renderEvents() {
+            const container = document.getElementById('eventsContainer');
+            container.innerHTML = ''; // Svuotiamo il contenitore
+
+            // Ordiniamo gli eventi per data (dal più vicino al più lontano)
+            events.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            // Creiamo una card per ogni evento
+            events.forEach(evento => {
+                const dateInfo = formatDateForCard(evento.date);
+                
+                // Creiamo l'elemento HTML (la Card)
+                const card = document.createElement('div');
+                card.className = 'event-card';
+                
+                // Riempiamo la card con le informazioni
+                card.innerHTML = `
+                    <div class="event-date-box">
+                        <div class="day">${dateInfo.day}</div>
+                        <div class="month">${dateInfo.month}</div>
+                    </div>
+                    <div class="event-content">
+                        <span class="event-category">${evento.category}</span>
+                        <h3 class="event-title">${evento.title}</h3>
+                        <p class="event-desc">${evento.desc}</p>
+                        <button class="btn-delete" onclick="deleteEvent(${evento.id})">🗑️ Elimina</button>
+                    </div>
+                `;
+                
+                // Aggiungiamo la card al contenitore nella pagina
+                container.appendChild(card);
+            });
+        }
+
+        // 4. Funzione per salvare un NUOVO evento dal modulo
+        document.getElementById('eventForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Impedisce alla pagina di ricaricarsi
+            
+            // Prendiamo i valori inseriti dall'utente
+            const newEvent = {
+                id: Date.now(), // Crea un ID unico usando la data e ora attuale
+                title: document.getElementById('eventTitle').value,
+                date: document.getElementById('eventDate').value,
+                category: document.getElementById('eventCategory').value,
+                desc: document.getElementById('eventDesc').value
+            };
+
+            // Aggiungiamo l'evento alla nostra lista
+            events.push(newEvent);
+            
+            // Salviamo nel localStorage
+            localStorage.setItem('molinoEventi', JSON.stringify(events));
+            
+            // Aggiorniamo lo schermo
+            renderEvents();
+            
+            // Svuotiamo il modulo e mostriamo un avviso
+            this.reset();
+            alert("Evento aggiunto con successo!");
+        });
+
+        // 5. Funzione per ELIMINARE un evento
+        function deleteEvent(id) {
+            if(confirm("Sei sicuro di voler eliminare questo evento?")) {
+                // Filtriamo la lista tenendo solo gli eventi che NON hanno l'id selezionato
+                events = events.filter(evento => evento.id !== id);
+                
+                // Salviamo la nuova lista e aggiorniamo lo schermo
+                localStorage.setItem('molinoEventi', JSON.stringify(events));
+                renderEvents();
+            }
+        }
+
+        // 6. Funzione per attivare/disattivare la visuale Amministratore
+        function toggleAdmin() {
+            // Aggiunge o toglie la classe 'admin-mode' dal body
+            document.body.classList.toggle('admin-mode');
+        }
+
+        // 7. Quando la pagina si carica, disegniamo gli eventi per la prima volta!
+        renderEvents();
+
+    </script>
+</body>
+</html>

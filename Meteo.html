@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meteo e Webcam - Molino del Pallone</title>
+    
+    <link rel="stylesheet" href="CSS/Meteo.css">
+
+
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🌿 Molino del Pallone</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#meteo">Meteo</a></li>
+                <li><a href="#webcam">Webcam</a></li>
+                <li><a href="#sentieri">Sentieri</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="weather-hero">
+            <h1>🌤️ Meteo e Webcam Live</h1>
+            <p>Condizioni meteo in tempo reale a Molino del Pallone e dintorni</p>
+        </div>
+
+        <!-- Alert Meteo -->
+        <div class="weather-alerts">
+            <div class="alert-box">
+                <div class="alert-title">
+                    <span>✅</span>
+                    <span>Nessuna allerta meteo attiva</span>
+                </div>
+                <p style="color: #666; margin-top: 0.5rem;">Condizioni stabili previste per le prossime 24 ore</p>
+            </div>
+        </div>
+
+        <!-- Meteo Corrente e Webcam -->
+        <div class="main-grid">
+            <!-- Meteo Corrente -->
+            <div class="current-weather" id="meteo">
+                <div class="current-header">
+                    <h2>Meteo Ora</h2>
+                    <div class="update-time">
+                        <span class="live-indicator"></span>
+                        Aggiornato: <span id="updateTime">14:30</span>
+                    </div>
+                </div>
+
+                <div class="temp-display">
+                    <div class="temp-icon">⛅</div>
+                    <div class="temp-value" id="currentTemp">16°C</div>
+                    <div class="temp-description" id="weatherDesc">Parzialmente nuvoloso</div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <span class="detail-icon">💨</span>
+                            Vento
+                        </div>
+                        <div class="detail-value" id="windSpeed">12 km/h</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <span class="detail-icon">💧</span>
+                            Umidità
+                        </div>
+                        <div class="detail-value" id="humidity">68%</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <span class="detail-icon">🌡️</span>
+                            Temperatura
+                        </div>
+                        <div class="detail-value" id="feelsLike">14°C</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <span class="detail-icon">☔</span>
+                            Precipitazioni
+                        </div>
+                        <div class="detail-value" id="precipitation">0 mm</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <span class="detail-icon">🌅</span>
+                            Alba/Tramonto
+                        </div>
+                        <div class="detail-value" id="sunTimes" style="font-size: 1.1rem;">07:15 / 18:45</div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-label">
+                            <span class="detail-icon">📊</span>
+                            Pressione
+                        </div>
+                        <div class="detail-value" id="pressure">1013 hPa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Webcam Live -->
+            <div class="webcam-section" id="webcam">
+                <h2>📹 Webcam Live - Piazza del Paese</h2>
+                
+                <div class="webcam-viewer">
+                    <div class="webcam-placeholder">
+                        📷<br>
+                        <strong>Vista Panoramica</strong><br>
+                        Molino del Pallone<br>
+                        <small style="opacity: 0.8;">Aggiornamento ogni 5 minuti</small>
+                    </div>
+                </div>
+
+                <div class="webcam-controls">
+                    <button class="webcam-btn" onclick="refreshWebcam()">🔄 Aggiorna</button>
+                    <button class="webcam-btn" onclick="viewFullscreen()">⛶ Schermo Intero</button>
+                    <button class="webcam-btn" onclick="viewArchive()">📁 Archivio</button>
+                </div>
+
+                <div class="webcam-info">
+                    Ultimo aggiornamento: <strong id="webcamTime">14:25</strong> | 
+                    <span style="color: #4a7c59;">● Live</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Previsioni 7 giorni -->
+        <div class="forecast-section">
+            <h2>📅 Previsioni Settimanali</h2>
+            <div class="forecast-grid">
+                <div class="forecast-day">
+                    <div class="forecast-day-name">Oggi</div>
+                    <div class="forecast-icon">⛅</div>
+                    <div class="forecast-temp">16° / 9°</div>
+                    <div class="forecast-desc">Nuvoloso</div>
+                </div>
+
+                <div class="forecast-day">
+                    <div class="forecast-day-name">Domani</div>
+                    <div class="forecast-icon">🌤️</div>
+                    <div class="forecast-temp">18° / 10°</div>
+                    <div class="forecast-desc">Poco nuvoloso</div>
+                </div>
+
+                <div class="forecast-day">
+                    <div class="forecast-day-name">Ven 11</div>
+                    <div class="forecast-icon">☀️</div>
+                    <div class="forecast-temp">20° / 11°</div>
+                    <div class="forecast-desc">Sereno</div>
+                </div>
+
+                <div class="forecast-day">
+                    <div class="forecast-day-name">Sab 12</div>
+                    <div class="forecast-icon">☀️</div>
+                    <div class="forecast-temp">21° / 12°</div>
+                    <div class="forecast-desc">Sereno</div>
+                </div>
+
+                <div class="forecast-day">
+                    <div class="forecast-day-name">Dom 13</div>
+                    <div class="forecast-icon">🌦️</div>
+                    <div class="forecast-temp">17° / 10°</div>
+                    <div class="forecast-desc">Pioggia</div>
+                </div>
+
+                <div class="forecast-day">
+                    <div class="forecast-day-name">Lun 14</div>
+                    <div class="forecast-icon">🌧️</div>
+                    <div class="forecast-temp">15° / 9°</div>
+                    <div class="forecast-desc">Pioggia</div>
+                </div>
+
+                <div class="forecast-day">
+                    <div class="forecast-day-name">Mar 15</div>
+                    <div class="forecast-icon">⛅</div>
+                    <div class="forecast-temp">16° / 8°</div>
+                    <div class="forecast-desc">Nuvoloso</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistiche -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🌡️</div>
+                <div class="stat-value">22°C</div>
+                <div class="stat-label">Max di Oggi</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">❄️</div>
+                <div class="stat-value">8°C</div>
+                <div class="stat-label">Min di Oggi</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💧</div>
+                <div class="stat-value">12 mm</div>
+                <div class="stat-label">Pioggia Ultima Settimana</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🌬️</div>
+                <div class="stat-value">28 km/h</div>
+                <div class="stat-label">Raffica Max Oggi</div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026  Molino del Pallone. Tutti i diritti riservati. 🌍</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">
+            <a href="index.html" style="color: #a8d8a8; text-decoration: none;">Torna alla Home</a> | 
+            Dati meteo forniti da stazione locale
+        </p>
+    </footer>
+
+    <script src="JS/Meteo.js"> </script>
+</body>
+</html>
